@@ -15,7 +15,7 @@ import java.util.Properties;
 import org.baderlab.cy3d.internal.command.GetDefaultRendererCommandTaskFactory;
 import org.baderlab.cy3d.internal.command.SetDefaultRendererCommandTaskFactory;
 import org.baderlab.cy3d.internal.cytoscape.view.Cy3DVisualLexicon;
-import org.baderlab.cy3d.internal.eventbus.EventBusProvider;
+import org.baderlab.cy3d.internal.event.EventBusProvider;
 import org.baderlab.cy3d.internal.graphics.GraphicsConfigurationFactory;
 import org.baderlab.cy3d.internal.layouts.BoxLayoutAlgorithm;
 import org.baderlab.cy3d.internal.layouts.CenterLayoutAlgorithm;

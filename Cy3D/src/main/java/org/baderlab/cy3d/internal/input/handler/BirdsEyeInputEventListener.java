@@ -3,7 +3,7 @@ package org.baderlab.cy3d.internal.input.handler;
 import java.awt.Component;
 
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.BirdsEyeCameraChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.BirdsEyeCameraChangeEvent;
 import org.baderlab.cy3d.internal.input.handler.commands.CameraOrbitMouseCommand;
 
 /**

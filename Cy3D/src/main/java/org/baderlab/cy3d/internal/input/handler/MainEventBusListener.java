@@ -6,12 +6,12 @@ import org.baderlab.cy3d.internal.camera.Camera;
 import org.baderlab.cy3d.internal.camera.CameraPosition;
 import org.baderlab.cy3d.internal.camera.OriginOrbitCamera;
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.BirdsEyeCameraChangeEvent;
-import org.baderlab.cy3d.internal.eventbus.BoundingBoxUpdateEvent;
-import org.baderlab.cy3d.internal.eventbus.FitInViewEvent;
-import org.baderlab.cy3d.internal.eventbus.MainCameraChangeEvent;
-import org.baderlab.cy3d.internal.eventbus.ShowLabelsEvent;
-import org.baderlab.cy3d.internal.eventbus.UpdateNetworkViewEvent;
+import org.baderlab.cy3d.internal.event.Events.BirdsEyeCameraChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.BoundingBoxUpdateEvent;
+import org.baderlab.cy3d.internal.event.Events.FitInViewEvent;
+import org.baderlab.cy3d.internal.event.Events.MainCameraChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.ShowLabelsEvent;
+import org.baderlab.cy3d.internal.event.Events.UpdateNetworkViewEvent;
 import org.baderlab.cy3d.internal.tools.NetworkToolkit;
 import org.cytoscape.model.CyNode;
 import org.cytoscape.view.model.View;
@@ -37,14 +37,14 @@ public class MainEventBusListener {
 	@Subscribe
 	public void handleFitInViewEvent(FitInViewEvent e) {
 		Camera camera = graphicsData.getCamera();
-		Collection<? extends View<CyNode>> selectedNodeViews = e.getSelectedNodeViews();
+		Collection<? extends View<CyNode>> selectedNodeViews = e.selectedNodeViews();
 		NetworkToolkit.fitInView(camera, selectedNodeViews, 180.0, 2.3, 1.8);
 	}
 	
 	
 	@Subscribe
 	public void handleBirdsEyeCameraChangeEvent(BirdsEyeCameraChangeEvent e) {
-		CameraPosition birdsEyeCamera = e.getNewCameraPosition();
+		CameraPosition birdsEyeCamera = e.newCameraPosition();
 		OriginOrbitCamera mainCamera = graphicsData.getCamera();
 		
 		// maintain constant distance

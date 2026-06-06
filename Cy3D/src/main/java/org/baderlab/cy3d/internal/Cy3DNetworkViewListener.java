@@ -2,7 +2,7 @@ package org.baderlab.cy3d.internal;
 
 import org.baderlab.cy3d.internal.cytoscape.view.Cy3DVisualLexicon;
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.FitInViewEvent;
+import org.baderlab.cy3d.internal.event.Events.FitInViewEvent;
 import org.cytoscape.view.model.CyNetworkView;
 import org.cytoscape.view.model.CyNetworkViewListener;
 

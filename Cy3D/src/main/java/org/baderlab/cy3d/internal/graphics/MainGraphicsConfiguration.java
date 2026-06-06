@@ -8,7 +8,7 @@ import javax.swing.RootPaneContainer;
 import org.baderlab.cy3d.internal.camera.OriginOrbitCamera;
 import org.baderlab.cy3d.internal.cytoscape.view.Cy3DVisualLexicon;
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.FitInViewEvent;
+import org.baderlab.cy3d.internal.event.Events.FitInViewEvent;
 import org.baderlab.cy3d.internal.geometric.Vector3;
 import org.baderlab.cy3d.internal.input.handler.InputEventListener;
 import org.baderlab.cy3d.internal.input.handler.MainEventBusListener;
