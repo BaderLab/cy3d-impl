@@ -6,9 +6,7 @@ import org.cytoscape.view.model.CyNetworkViewFactory;
 import org.cytoscape.view.presentation.RenderingEngineFactory;
 
 /**
- * This is the main service that is registered with Cytoscape so that it
- * picks up the 3D renderer.
- * 
+ * This is the main service that is registered with Cytoscape.
  * @author mkucera
  */
 public class Cy3DNetworkViewRenderer implements NetworkViewRenderer {
@@ -42,13 +40,11 @@ public class Cy3DNetworkViewRenderer implements NetworkViewRenderer {
 
 	@Override
 	public RenderingEngineFactory<CyNetwork> getRenderingEngineFactory(String context) {
-		switch(context) {
-			case DEFAULT_CONTEXT: return mainFactory;
-			case BIRDS_EYE_CONTEXT: return birdsEyeFactory;
-			case THUMBNAIL_CONTEXT: return null;
-			case VISUAL_STYLE_PREVIEW_CONTEXT: return null;
-			default: return null;
-		}
+		return switch(context) {
+			case DEFAULT_CONTEXT -> mainFactory;
+			case BIRDS_EYE_CONTEXT -> birdsEyeFactory;
+			default -> null;
+		};
 	}
 
 	@Override

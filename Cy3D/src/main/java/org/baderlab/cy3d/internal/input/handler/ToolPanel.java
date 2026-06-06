@@ -29,8 +29,8 @@ import javax.swing.KeyStroke;
 import javax.swing.RootPaneContainer;
 import javax.swing.ToolTipManager;
 
-import org.baderlab.cy3d.internal.eventbus.MouseModeChangeEvent;
-import org.baderlab.cy3d.internal.eventbus.ShowLabelsEvent;
+import org.baderlab.cy3d.internal.event.Events.MouseModeChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.ShowLabelsEvent;
 import org.baderlab.cy3d.internal.icons.IconManager;
 import org.baderlab.cy3d.internal.icons.IconManagerImpl;
 
@@ -205,7 +205,6 @@ public class ToolPanel {
 	}
 	
 	
-	@SuppressWarnings("serial")
 	private void setUpKeyboardInput(JComponent frame) {
 		String FORCE_CAMERA = "force_camera", UNFORCE_CAMERA = "unforce_camera";
 		String FORCE_SELECT = "force_select", UNFORCE_SELECT = "unforce_select";

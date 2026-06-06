@@ -9,9 +9,9 @@ import javax.swing.JComponent;
 import javax.swing.KeyStroke;
 
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.FitInViewEvent;
-import org.baderlab.cy3d.internal.eventbus.MainCameraChangeEvent;
-import org.baderlab.cy3d.internal.eventbus.MouseModeChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.FitInViewEvent;
+import org.baderlab.cy3d.internal.event.Events.MainCameraChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.MouseModeChangeEvent;
 import org.baderlab.cy3d.internal.input.handler.commands.CameraOrbitKeyCommand;
 import org.baderlab.cy3d.internal.input.handler.commands.CameraOrbitMouseCommand;
 import org.baderlab.cy3d.internal.input.handler.commands.CameraZoomCommand;
@@ -80,7 +80,7 @@ public class MainInputEventListener extends InputEventListener {
 	/** Called when a button on the toolbar is pressed. */
 	@Subscribe
 	public void mouseModeChanged(MouseModeChangeEvent mouseModeChangeEvent) { 
-		setMouseMode(mouseModeChangeEvent.getMouseMode());
+		setMouseMode(mouseModeChangeEvent.mouseMode());
 	}
 	
 	

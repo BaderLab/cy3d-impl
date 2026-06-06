@@ -3,12 +3,11 @@ package org.baderlab.cy3d.internal.input.handler;
 import java.util.Collection;
 
 import org.baderlab.cy3d.internal.camera.Camera;
-import org.baderlab.cy3d.internal.camera.CameraPosition;
 import org.baderlab.cy3d.internal.camera.OriginOrbitCamera;
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.BoundingBoxUpdateEvent;
-import org.baderlab.cy3d.internal.eventbus.FitInViewEvent;
-import org.baderlab.cy3d.internal.eventbus.MainCameraChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.BoundingBoxUpdateEvent;
+import org.baderlab.cy3d.internal.event.Events.FitInViewEvent;
+import org.baderlab.cy3d.internal.event.Events.MainCameraChangeEvent;
 import org.baderlab.cy3d.internal.rendering.RenderBoundingBoxProcedure;
 import org.baderlab.cy3d.internal.tools.NetworkToolkit;
 import org.cytoscape.model.CyNode;
@@ -34,7 +33,6 @@ public class BirdsEyeEventBusListener {
 		this.boundingBoxProc = boundingBoxProc;
 	}
 	
-	
 	@Subscribe
 	public void handleFitInViewEvent(FitInViewEvent e) {
 		Camera camera = graphicsData.getCamera();
@@ -42,11 +40,10 @@ public class BirdsEyeEventBusListener {
 		Collection<? extends View<CyNode>> nodeViews = graphicsData.getNetworkSnapshot().getNodeViews(); 
 		NetworkToolkit.fitInView(camera, nodeViews, GraphicsData.DISTANCE_SCALE, 3.0, 5.0);
 	}
-
 	
 	@Subscribe
 	public void handleMainCameraChangeEvent(MainCameraChangeEvent e) {
-		CameraPosition mainCamera = e.getNewCameraPosition();
+		var mainCamera = e.newCameraPosition();
 		OriginOrbitCamera birdsEyeCamera = graphicsData.getCamera();
 		
 		// maintain constant distance, originally set by the FitInViewEvent
@@ -55,11 +52,9 @@ public class BirdsEyeEventBusListener {
 		birdsEyeCamera.setDistance(distance);
 	}
 	
-	
 	@Subscribe
 	public void handleBoundingBoxUpdateEvent(BoundingBoxUpdateEvent e) {
-		CameraPosition mainCamera = e.getCameraPosition();
-		boundingBoxProc.updateBounds(mainCamera);
+		boundingBoxProc.updateBounds(e.cameraPosition());
 	}
 	
 }

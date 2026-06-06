@@ -17,8 +17,8 @@ import javax.swing.JComponent;
 import javax.swing.RootPaneContainer;
 
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.EventBusProvider;
-import org.baderlab.cy3d.internal.eventbus.UpdateNetworkViewEvent;
+import org.baderlab.cy3d.internal.event.EventBusProvider;
+import org.baderlab.cy3d.internal.event.Events.UpdateNetworkViewEvent;
 import org.baderlab.cy3d.internal.graphics.GraphicsConfiguration;
 import org.baderlab.cy3d.internal.graphics.RenderEventListener;
 import org.baderlab.cy3d.internal.task.TaskFactoryListener;
@@ -128,7 +128,7 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 			}
 		});
 		
-		Cy3DNetworkViewListener networkViewListener = new Cy3DNetworkViewListener(graphicsData, networkView);
+		var networkViewListener = new Cy3DNetworkViewListener(graphicsData, networkView);
 		networkView.addNetworkViewListener(networkViewListener);
 	}
 	

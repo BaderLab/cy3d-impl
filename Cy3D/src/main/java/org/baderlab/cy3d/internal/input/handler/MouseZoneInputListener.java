@@ -9,7 +9,7 @@ import java.awt.event.MouseListener;
 import java.awt.event.MouseMotionListener;
 
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.MouseModeChangeEvent;
+import org.baderlab.cy3d.internal.event.Events.MouseModeChangeEvent;
 import org.baderlab.cy3d.internal.icons.IconManager;
 import org.baderlab.cy3d.internal.icons.IconManagerImpl;
 
@@ -82,7 +82,7 @@ public class MouseZoneInputListener implements MouseListener, MouseMotionListene
 	 */
 	@Subscribe
 	public void mouseModeChanged(MouseModeChangeEvent mouseModeChangeEvent) { 
-		mouseMode = mouseModeChangeEvent.getMouseMode();
+		mouseMode = mouseModeChangeEvent.mouseMode();
 		
 		// Immediately change the cursor (eg, user might hold Shift to force select mode)
 		Point mousePosition = MouseInfo.getPointerInfo().getLocation();

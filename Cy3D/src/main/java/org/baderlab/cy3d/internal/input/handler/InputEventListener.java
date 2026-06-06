@@ -18,7 +18,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import org.baderlab.cy3d.internal.data.GraphicsData;
-import org.baderlab.cy3d.internal.eventbus.UpdateNetworkViewEvent;
+import org.baderlab.cy3d.internal.event.Events.UpdateNetworkViewEvent;
 
 /**
  * Provides reusable input event listening with pluggable Commands.
@@ -234,7 +234,6 @@ public class InputEventListener implements MouseListener, MouseMotionListener, M
 	}
 	
 	
-	@SuppressWarnings("serial")
 	private Action keyAction(final int keyIndex, final boolean pressed) {
 		return new AbstractAction() {
 			public void actionPerformed(ActionEvent e) {
@@ -245,6 +244,5 @@ public class InputEventListener implements MouseListener, MouseMotionListener, M
 			}
 		};
 	}
-
 
 }
