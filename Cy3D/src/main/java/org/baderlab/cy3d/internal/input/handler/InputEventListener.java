@@ -120,21 +120,21 @@ public class InputEventListener implements MouseListener, MouseMotionListener, M
 	@Override
 	public void mousePressed(MouseEvent e) {
 		currentDragCommand = getModifiedMouseCommand(e);
-		graphicsData.getPixelConverter().convertMouse(e, coords);
+//		graphicsData.getPixelConverter().convertMouse(e, coords);
 		currentDragCommand.dragStart(coords[0], coords[1]);
 		updateBothRenderers();
 	}
 
 	@Override
 	public void mouseDragged(MouseEvent e) {
-		graphicsData.getPixelConverter().convertMouse(e, coords);
+//		graphicsData.getPixelConverter().convertMouse(e, coords);
 		currentDragCommand.dragMove(coords[0], coords[1]);
 		updateBothRenderers();
 	}
 
 	@Override
 	public void mouseReleased(MouseEvent e) {
-		graphicsData.getPixelConverter().convertMouse(e, coords);
+//		graphicsData.getPixelConverter().convertMouse(e, coords);
 		currentDragCommand.dragEnd(coords[0], coords[1]);
 		updateBothRenderers();
 	}
@@ -142,14 +142,13 @@ public class InputEventListener implements MouseListener, MouseMotionListener, M
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		MouseCommand clickCommand = getModifiedMouseCommand(e);
-		graphicsData.getPixelConverter().convertMouse(e, coords);
+//		graphicsData.getPixelConverter().convertMouse(e, coords);
 		clickCommand.clicked(coords[0], coords[1]);
 		updateBothRenderers();
 	}
 
 	@Override
 	public void mouseMoved(MouseEvent e) {
-		graphicsData.getPixelConverter().convertMouse(e, coords);
 		// needed for hover highlight
 		graphicsData.setMouseCurrentX(coords[0]);
 		graphicsData.setMouseCurrentY(coords[1]);

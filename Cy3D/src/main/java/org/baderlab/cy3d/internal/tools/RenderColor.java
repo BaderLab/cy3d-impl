@@ -1,6 +1,6 @@
 package org.baderlab.cy3d.internal.tools;
 
-import com.jogamp.opengl.GL2;
+import  org.lwjgl.opengles.GLES30;
 
 public class RenderColor {
 	private static final double DEFAULT_ALPHA = 1.0;
@@ -10,8 +10,8 @@ public class RenderColor {
 	private double blue;
 	private double alpha;
 	
-	public static void setNonAlphaColors(GL2 gl, RenderColor color) {
-		gl.glColor3d(color.getRed(), color.getGreen(), color.getBlue());
+	public static void setNonAlphaColors(GLES30 gl, RenderColor color) {
+//		gl.glColor3d(color.getRed(), color.getGreen(), color.getBlue());
 	}
 	
 	public RenderColor(double red, double green, double blue, double alpha) {

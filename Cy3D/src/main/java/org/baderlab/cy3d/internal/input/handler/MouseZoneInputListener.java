@@ -110,7 +110,7 @@ public class MouseZoneInputListener implements MouseListener, MouseMotionListene
 			Point p = new Point();
 			p.x = graphicsData.getScreenWidth();
 			p.y = graphicsData.getScreenHeight();
-			graphicsData.getPixelConverter().convertToWindowUnits(p);
+//			graphicsData.getPixelConverter().convertToWindowUnits(p);
 			
 			int width = p.x;
 			int height = p.y;
