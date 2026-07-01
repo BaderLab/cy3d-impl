@@ -1,6 +1,5 @@
 package org.baderlab.cy3d.internal.data;
 
-import com.jogamp.opengl.GL2;
 import javax.swing.JComponent;
 
 import org.baderlab.cy3d.internal.camera.OriginOrbitCamera;
@@ -10,9 +9,9 @@ import org.baderlab.cy3d.internal.task.TaskFactoryListener;
 import org.cytoscape.view.model.CyNetworkViewSnapshot;
 import org.cytoscape.view.model.VisualLexicon;
 import org.cytoscape.work.swing.DialogTaskManager;
+import org.lwjgl.opengles.GLES30;
 
 import com.google.common.eventbus.EventBus;
-
 /**
  * This class represents a data object in which data relevant to the renderer,
  * such as the position of the camera, the number of frames elapsed, the coordinates
@@ -42,7 +41,7 @@ public class GraphicsData {
 	private final VisualLexicon visualLexicon;
 	
 	// updated on every frame
-	private GL2 glContext;
+	private GLES30 glContext;
 	private CyNetworkViewSnapshot networkSnapshot;
 	
 	private ViewingVolume viewingVolume;
@@ -58,7 +57,7 @@ public class GraphicsData {
 	private TaskFactoryListener taskFactoryListener;
 	private DialogTaskManager taskManager;
 	private EdgeAnalyser edgeAnalyser;
-	private PixelConverter pixelConverter;
+//	private PixelConverter pixelConverter;
 	private GraphicsSelectionData selectionData;
 	private PickingData pickingData;
 	
@@ -79,7 +78,7 @@ public class GraphicsData {
 	}
 	
 	
-	public void setGlContext(GL2 glContext) {
+	public void setGlContext(GLES30 glContext) {
 		this.glContext = glContext;
 	}
 	
@@ -87,9 +86,9 @@ public class GraphicsData {
 		this.networkSnapshot = networkView;
 	}
 	
-	public void setPixelConverter(PixelConverter pixelConverter) {
-		this.pixelConverter = pixelConverter;
-	}
+//	public void setPixelConverter(PixelConverter pixelConverter) {
+//		this.pixelConverter = pixelConverter;
+//	}
 	
 	public void setTaskFactoryListener(TaskFactoryListener taskFactoryListener) {
 		this.taskFactoryListener = taskFactoryListener;
@@ -127,7 +126,7 @@ public class GraphicsData {
 		return screenWidth;
 	}
 
-	public GL2 getGlContext() {
+	public GLES30 getGlContext() {
 		return glContext;
 	}
 
@@ -163,9 +162,9 @@ public class GraphicsData {
 		return edgeAnalyser;
 	}
 
-	public PixelConverter getPixelConverter() {
-		return pixelConverter;
-	}
+//	public PixelConverter getPixelConverter() {
+//		return pixelConverter;
+//	}
 
 	public void setMouseCurrentX(int x) {
 		this.mouseCurrentX = x;

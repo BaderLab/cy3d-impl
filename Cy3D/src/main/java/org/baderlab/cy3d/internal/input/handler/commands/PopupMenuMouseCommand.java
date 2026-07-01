@@ -52,7 +52,7 @@ public class PopupMenuMouseCommand extends MouseCommandAdapter {
 		if (popupMenu != null) {
 			// This is kind of a hack, but we have to convert BACK to window coordinates, this at least keeps a consistent interface.
 			Point p = new Point(x, y);
-			graphicsData.getPixelConverter().convertToWindowUnits(p);
+//			graphicsData.getPixelConverter().convertToWindowUnits(p);
 			popupMenu.show(graphicsData.getContainer(), p.x, p.y);
 		}
 	}

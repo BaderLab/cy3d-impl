@@ -9,7 +9,6 @@ import static org.cytoscape.work.ServiceProperties.INSERT_SEPARATOR_BEFORE;
 import static org.cytoscape.work.ServiceProperties.MENU_GRAVITY;
 import static org.cytoscape.work.ServiceProperties.TITLE;
 
-import java.io.IOException;
 import java.util.Properties;
 
 import org.baderlab.cy3d.internal.command.GetDefaultRendererCommandTaskFactory;
@@ -148,13 +147,13 @@ public class CyActivator extends AbstractCyActivator {
 		}
 		
 		
-		// Special handling for JOGL library
-		try {
-			JoglInitializer.unpackNativeLibrariesForJOGL(bc);
-		} catch (IOException e) {
-			// This App will be useless if Jogl can't find its libraries, so best throw an exception to OSGi to shut it down.
-			throw new RuntimeException(e);
- 		}
+//		// Special handling for JOGL library
+//		try {
+//			JoglInitializer.unpackNativeLibrariesForJOGL(bc);
+//		} catch (IOException e) {
+//			// This App will be useless if Jogl can't find its libraries, so best throw an exception to OSGi to shut it down.
+//			throw new RuntimeException(e);
+// 		}
 	}
 
 	

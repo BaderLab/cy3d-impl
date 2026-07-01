@@ -19,8 +19,7 @@ import org.cytoscape.view.model.View;
 import org.cytoscape.view.presentation.property.BasicVisualLexicon;
 import org.cytoscape.view.presentation.property.NodeShapeVisualProperty;
 import org.cytoscape.view.presentation.property.values.NodeShape;
-
-import com.jogamp.opengl.GL2;
+import org.lwjgl.opengl.GL20;
 
 public class RenderNodesProcedure implements GraphicsProcedure {
 
@@ -37,7 +36,7 @@ public class RenderNodesProcedure implements GraphicsProcedure {
 	
 	@Override
 	public void initialize(GraphicsData graphicsData) {
-		GL2 gl = graphicsData.getGlContext();
+		GL20 gl = graphicsData.getGlContext();
 		shapeDrawer.initialize(gl);
 	}
 	
@@ -60,11 +59,11 @@ public class RenderNodesProcedure implements GraphicsProcedure {
 	
 	@Override
 	public void execute(GraphicsData graphicsData) {
-		GL2 gl = graphicsData.getGlContext();
+		GL20 gl = graphicsData.getGlContext();
 
 		float[] specularReflection = { 0.46f, 0.46f, 0.46f, 1.0f };
-		gl.glMaterialfv(GL2.GL_FRONT, GL2.GL_SPECULAR, FloatBuffer.wrap(specularReflection));
-		gl.glMateriali(GL2.GL_FRONT, GL2.GL_SHININESS, 13);
+		gl.glMaterialfv(GL20.GL_FRONT, GL20.GL_SPECULAR, FloatBuffer.wrap(specularReflection));
+		gl.glMateriali(GL20.GL_FRONT, GL20.GL_SHININESS, 13);
 		
 		CyNetworkViewSnapshot networkView = graphicsData.getNetworkSnapshot();
 		

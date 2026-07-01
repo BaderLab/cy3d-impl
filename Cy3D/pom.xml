@@ -15,7 +15,8 @@
 		<bundle.namespace>org.baderlab.cy3d.internal</bundle.namespace>
 		<cytoscape.api>3.10.0</cytoscape.api>
 		<timestamp>${maven.build.timestamp}</timestamp>
-		<jogl.version>2.5.0</jogl.version>
+		<!--<jogl.version>2.5.0</jogl.version>-->
+		<lwjgl.version>3.4.1</lwjgl.version>
 	</properties>
 
 	<repositories>
@@ -85,12 +86,18 @@
 						<Xmaxwarns>10000</Xmaxwarns>
 						<Xmaxerrs>10000</Xmaxerrs>
 					</compilerArguments>
+					<excludes>
+						<exclude>org/baderlab/cy3d/internal/JoglInitializer.java</exclude>
+						<exclude>org/baderlab/cy3d/internal/data/PixelConverter.java</exclude>
+						<exclude>org/baderlab/cy3d/internal/graphics/RenderEventListener.java</exclude>
+						<exclude>org/baderlab/cy3d/internal/rendering/**/*.java</exclude>
+					</excludes>
 				</configuration>
 			</plugin>
 			<plugin>
 				<groupId>org.apache.felix</groupId>
 				<artifactId>maven-bundle-plugin</artifactId>
-				<version>2.4.0</version>
+				<version>5.1.2</version>
 				<extensions>true</extensions>
 				<configuration>
 					<instructions>
@@ -114,6 +121,85 @@
 		</plugins>
 	</build>
 
+<!--
+	<profiles>
+		<profile>
+			<id>lwjgl-natives-linux-amd64</id>
+			<activation>
+				<os>
+					<family>unix</family>
+					<name>linux</name>
+					<arch>amd64</arch>
+				</os>
+			</activation>
+			<properties>
+				<lwjgl.natives>natives-linux</lwjgl.natives>
+			</properties>
+		</profile>
+		<profile>
+			<id>lwjgl-natives-linux-aarch64</id>
+			<activation>
+				<os>
+					<family>unix</family>
+					<name>linux</name>
+					<arch>aarch64</arch>
+				</os>
+			</activation>
+			<properties>
+				<lwjgl.natives>natives-linux-arm64</lwjgl.natives>
+			</properties>
+		</profile>
+		<profile>
+			<id>lwjgl-natives-macos-x86_64</id>
+			<activation>
+				<os>
+					<family>mac</family>
+					<arch>x86_64</arch>
+				</os>
+			</activation>
+			<properties>
+				<lwjgl.natives>natives-macos</lwjgl.natives>
+			</properties>
+		</profile>
+		<profile>
+			<id>lwjgl-natives-macos-aarch64</id>
+			<activation>
+				<os>
+					<family>mac</family>
+					<arch>aarch64</arch>
+				</os>
+			</activation>
+			<properties>
+				<lwjgl.natives>natives-macos-arm64</lwjgl.natives>
+			</properties>
+		</profile>
+		<profile>
+			<id>lwjgl-natives-windows-amd64</id>
+			<activation>
+				<os>
+					<family>windows</family>
+					<arch>amd64</arch>
+				</os>
+			</activation>
+			<properties>
+				<lwjgl.natives>natives-windows</lwjgl.natives>
+			</properties>
+		</profile>
+	</profiles>
+-->
+	
+	<dependencyManagement>
+		<dependencies>
+			<dependency>
+				<groupId>org.lwjgl</groupId>
+				<artifactId>lwjgl-bom</artifactId>
+				<version>${lwjgl.version}</version>
+				<scope>import</scope>
+				<type>pom</type>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
 	<dependencies>
 		<dependency>
 			<groupId>org.osgi</groupId>
@@ -121,6 +207,7 @@
 			<version>4.2.0</version>
 			<scope>provided</scope>
 		</dependency>
+		
 		<dependency>
 			<groupId>org.cytoscape</groupId>
 			<artifactId>event-api</artifactId>
@@ -194,8 +281,14 @@
 		    <scope>provided</scope>
 		</dependency>
 
-
-		<!-- 3rd party library -->
+		<dependency>
+		     <groupId>com.google.guava</groupId>
+		     <artifactId>guava</artifactId>
+	     	<version>18.0</version>
+	   	</dependency>
+	   	
+	   	<!-- jogl -->
+	   	<!--
 		<dependency>
 	     	<groupId>org.jogamp.gluegen</groupId>
 	     	<artifactId>gluegen-rt-main</artifactId>
@@ -206,15 +299,63 @@
 		     <artifactId>jogl-all-main</artifactId>
 	     	<version>${jogl.version}</version>
 	   	</dependency>
+	   	-->
 	   	
-	   	<dependency>
-		     <groupId>com.google.guava</groupId>
-		     <artifactId>guava</artifactId>
-	     	<version>18.0</version>
-	   	</dependency>
+	   	<!-- lwjgl -->
+	   	
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengles</artifactId>
+		</dependency>
 		
-		<!-- Testing -->
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl</artifactId>
+			<classifier>natives-macos</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengles</artifactId>
+			<classifier>natives-macos</classifier>
+		</dependency>
 		
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl</artifactId>
+			<classifier>natives-macos-arm64</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengles</artifactId>
+			<classifier>natives-macos-arm64</classifier>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl</artifactId>
+			<classifier>natives-linux</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengles</artifactId>
+			<classifier>natives-linux</classifier>
+		</dependency>
+		
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl</artifactId>
+			<classifier>natives-windows</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengles</artifactId>
+			<classifier>natives-windows</classifier>
+		</dependency>
+	
 	</dependencies>
 
 </project>
