@@ -15,7 +15,6 @@
 		<bundle.namespace>org.baderlab.cy3d.internal</bundle.namespace>
 		<cytoscape.api>3.10.0</cytoscape.api>
 		<timestamp>${maven.build.timestamp}</timestamp>
-		<!--<jogl.version>2.5.0</jogl.version>-->
 		<lwjgl.version>3.4.1</lwjgl.version>
 	</properties>
 
@@ -87,7 +86,6 @@
 						<Xmaxerrs>10000</Xmaxerrs>
 					</compilerArguments>
 					<excludes>
-						<exclude>org/baderlab/cy3d/internal/JoglInitializer.java</exclude>
 						<exclude>org/baderlab/cy3d/internal/data/PixelConverter.java</exclude>
 						<exclude>org/baderlab/cy3d/internal/graphics/RenderEventListener.java</exclude>
 						<exclude>org/baderlab/cy3d/internal/rendering/**/*.java</exclude>
@@ -106,6 +104,10 @@
 						<Bundle-Activator>${bundle.namespace}.CyActivator</Bundle-Activator>
 						<Import-Package>
 							!com.jogamp.openal.*,
+							!com.google.appengine.api.*,
+							!com.google.apphosting.api.*,
+							!org.jspecify.annotations.*,
+							!org.lwjgl.vulkan.*,
 							!org.eclipse.swt.*,
 							!com.jogamp.plugin.*,
 							!sun.misc,
@@ -120,73 +122,6 @@
 			</plugin>
 		</plugins>
 	</build>
-
-<!--
-	<profiles>
-		<profile>
-			<id>lwjgl-natives-linux-amd64</id>
-			<activation>
-				<os>
-					<family>unix</family>
-					<name>linux</name>
-					<arch>amd64</arch>
-				</os>
-			</activation>
-			<properties>
-				<lwjgl.natives>natives-linux</lwjgl.natives>
-			</properties>
-		</profile>
-		<profile>
-			<id>lwjgl-natives-linux-aarch64</id>
-			<activation>
-				<os>
-					<family>unix</family>
-					<name>linux</name>
-					<arch>aarch64</arch>
-				</os>
-			</activation>
-			<properties>
-				<lwjgl.natives>natives-linux-arm64</lwjgl.natives>
-			</properties>
-		</profile>
-		<profile>
-			<id>lwjgl-natives-macos-x86_64</id>
-			<activation>
-				<os>
-					<family>mac</family>
-					<arch>x86_64</arch>
-				</os>
-			</activation>
-			<properties>
-				<lwjgl.natives>natives-macos</lwjgl.natives>
-			</properties>
-		</profile>
-		<profile>
-			<id>lwjgl-natives-macos-aarch64</id>
-			<activation>
-				<os>
-					<family>mac</family>
-					<arch>aarch64</arch>
-				</os>
-			</activation>
-			<properties>
-				<lwjgl.natives>natives-macos-arm64</lwjgl.natives>
-			</properties>
-		</profile>
-		<profile>
-			<id>lwjgl-natives-windows-amd64</id>
-			<activation>
-				<os>
-					<family>windows</family>
-					<arch>amd64</arch>
-				</os>
-			</activation>
-			<properties>
-				<lwjgl.natives>natives-windows</lwjgl.natives>
-			</properties>
-		</profile>
-	</profiles>
--->
 	
 	<dependencyManagement>
 		<dependencies>
@@ -287,27 +222,23 @@
 	     	<version>18.0</version>
 	   	</dependency>
 	   	
-	   	<!-- jogl -->
-	   	<!--
-		<dependency>
-	     	<groupId>org.jogamp.gluegen</groupId>
-	     	<artifactId>gluegen-rt-main</artifactId>
-	     	<version>${jogl.version}</version>
-	   	</dependency>
-	   	<dependency>
-		     <groupId>org.jogamp.jogl</groupId>
-		     <artifactId>jogl-all-main</artifactId>
-	     	<version>${jogl.version}</version>
-	   	</dependency>
-	   	-->
 	   	
 	   	<!-- lwjgl -->
+	   	<dependency>
+		    <groupId>org.lwjglx</groupId>
+		    <artifactId>lwjgl3-awt</artifactId>
+		    <version>0.2.4</version>
+		</dependency>
 	   	
 		<dependency>
 			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl</artifactId>
 		</dependency>
 		<dependency>
+		    <groupId>org.lwjgl</groupId>
+		    <artifactId>lwjgl-opengl</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl-opengles</artifactId>
 		</dependency>
@@ -315,6 +246,11 @@
 		<dependency>
 			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl</artifactId>
+			<classifier>natives-macos</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengl</artifactId>
 			<classifier>natives-macos</classifier>
 		</dependency>
 		<dependency>
@@ -330,6 +266,11 @@
 		</dependency>
 		<dependency>
 			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengl</artifactId>
+			<classifier>natives-macos-arm64</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl-opengles</artifactId>
 			<classifier>natives-macos-arm64</classifier>
 		</dependency>
@@ -341,6 +282,11 @@
 		</dependency>
 		<dependency>
 			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengl</artifactId>
+			<classifier>natives-linux</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl-opengles</artifactId>
 			<classifier>natives-linux</classifier>
 		</dependency>
@@ -348,6 +294,11 @@
 		<dependency>
 			<groupId>org.lwjgl</groupId>
 			<artifactId>lwjgl</artifactId>
+			<classifier>natives-windows</classifier>
+		</dependency>
+		<dependency>
+			<groupId>org.lwjgl</groupId>
+			<artifactId>lwjgl-opengl</artifactId>
 			<classifier>natives-windows</classifier>
 		</dependency>
 		<dependency>
