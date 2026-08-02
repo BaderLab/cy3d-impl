@@ -1,14 +1,8 @@
 package org.baderlab.cy3d.internal;
 
-import static org.cytoscape.work.ServiceProperties.COMMAND;
-import static org.cytoscape.work.ServiceProperties.COMMAND_LONG_DESCRIPTION;
-import static org.cytoscape.work.ServiceProperties.COMMAND_NAMESPACE;
-import static org.cytoscape.work.ServiceProperties.ID;
-import static org.cytoscape.work.ServiceProperties.INSERT_SEPARATOR_AFTER;
-import static org.cytoscape.work.ServiceProperties.INSERT_SEPARATOR_BEFORE;
-import static org.cytoscape.work.ServiceProperties.MENU_GRAVITY;
-import static org.cytoscape.work.ServiceProperties.TITLE;
+import static org.cytoscape.work.ServiceProperties.*;
 
+import java.io.IOException;
 import java.util.Properties;
 
 import org.baderlab.cy3d.internal.command.GetDefaultRendererCommandTaskFactory;
@@ -16,12 +10,7 @@ import org.baderlab.cy3d.internal.command.SetDefaultRendererCommandTaskFactory;
 import org.baderlab.cy3d.internal.cytoscape.view.Cy3DVisualLexicon;
 import org.baderlab.cy3d.internal.event.EventBusProvider;
 import org.baderlab.cy3d.internal.graphics.GraphicsConfigurationFactory;
-import org.baderlab.cy3d.internal.layouts.BoxLayoutAlgorithm;
-import org.baderlab.cy3d.internal.layouts.CenterLayoutAlgorithm;
-import org.baderlab.cy3d.internal.layouts.CyLayoutAlgorithmAdapter;
-import org.baderlab.cy3d.internal.layouts.FlattenLayoutAlgorithm;
-import org.baderlab.cy3d.internal.layouts.GridLayoutAlgorithm;
-import org.baderlab.cy3d.internal.layouts.SphericalLayoutAlgorithm;
+import org.baderlab.cy3d.internal.layouts.*;
 import org.baderlab.cy3d.internal.task.TaskFactoryListener;
 import org.cytoscape.application.CyApplicationManager;
 import org.cytoscape.application.NetworkViewRenderer;
@@ -53,6 +42,15 @@ import org.osgi.framework.BundleContext;
 public class CyActivator extends AbstractCyActivator {
 
 	public void start(BundleContext bc) {
+		// Special handling for LWJGL library
+		try {
+			LwjglInitializer.initialize(bc);
+		} catch (IOException e) {
+			// This App will be useless if LWJGL can't find its libraries.
+			// So best throw an exception to OSGi to shut it down.
+			throw new RuntimeException(e);
+ 		}
+		
 		CyApplicationManager applicationManager = getService(bc, CyApplicationManager.class);
 		CySwingApplication application = getService(bc, CySwingApplication.class);
 		OpenBrowser openBrowser = getService(bc, OpenBrowser.class);
@@ -145,15 +143,7 @@ public class CyActivator extends AbstractCyActivator {
 			props.put(COMMAND_LONG_DESCRIPTION, "Returns the renderer ID for the current default renderer.");
 			registerService(bc, new GetDefaultRendererCommandTaskFactory(applicationManager), TaskFactory.class, props);
 		}
-		
-		
-//		// Special handling for JOGL library
-//		try {
-//			JoglInitializer.unpackNativeLibrariesForJOGL(bc);
-//		} catch (IOException e) {
-//			// This App will be useless if Jogl can't find its libraries, so best throw an exception to OSGi to shut it down.
-//			throw new RuntimeException(e);
-// 		}
+
 	}
 
 	
