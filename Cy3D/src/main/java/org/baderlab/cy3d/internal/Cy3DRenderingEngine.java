@@ -1,23 +1,21 @@
 package org.baderlab.cy3d.internal;
 
-//import static org.lwjgl.opengles.GLES20.*;
-//import static org.lwjgl.opengles.GLES30.*;
-import static org.lwjgl.opengl.GL.createCapabilities;
-import static org.lwjgl.opengl.GL11.*;
-
 import java.awt.BorderLayout;
-import java.awt.Canvas;
+import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.awt.print.Printable;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Properties;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
 
 import javax.swing.*;
 
 import org.baderlab.cy3d.internal.event.EventBusProvider;
 import org.baderlab.cy3d.internal.graphics.GraphicsConfiguration;
+import org.baderlab.cy3d.internal.opengl.GLOffscreenPanel;
+import org.baderlab.cy3d.internal.opengl.TriangleRenderer;
 import org.baderlab.cy3d.internal.task.TaskFactoryListener;
 import org.cytoscape.ding.icon.VisualPropertyIconFactory;
 import org.cytoscape.model.CyNetwork;
@@ -27,9 +25,6 @@ import org.cytoscape.view.model.VisualLexicon;
 import org.cytoscape.view.model.VisualProperty;
 import org.cytoscape.view.presentation.RenderingEngine;
 import org.cytoscape.work.swing.DialogTaskManager;
-import org.lwjgl.opengl.GL;
-import org.lwjgl.opengl.awt.AWTGLCanvas;
-import org.lwjgl.opengl.awt.GLData;
 
 /** 
  * This class represents a Cy3DRenderingEngine, responsible for
@@ -40,7 +35,7 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 	private final CyNetworkView networkView;
 	private final VisualLexicon visualLexicon;
 	
-//	private GLJPanel panel;C
+	private GLOffscreenPanel panel;
 	private Properties props;
 	
 	private ScheduledExecutorService scheduler;
@@ -74,45 +69,10 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 			                 GraphicsConfiguration configuration, EventBusProvider eventBusProvider, 
 			                 TaskFactoryListener taskFactoryListener, DialogTaskManager taskManager) {
 		
-		// OpenGL ES 3.0, for compatibility with WebGL2, why? because we might want to share shaders with cytoscape.js in the future
-//		GLData glData = new GLData();
-//		glData.majorVersion = 3;
-//		glData.minorVersion = 0;
-//		glData.profile = GLData.Profile.CORE;
-//		glData.api = GLData.API.GLES;
-		
-		GLData glData = new GLData();
-		
-		var glCanvas = new AWTGLCanvas(glData) {
-            private static final long serialVersionUID = 1L;
-            @Override
-            public void initGL() {
-                System.out.println("OpenGL version: " + effective.majorVersion + "." + effective.minorVersion + " (Profile: " + effective.profile + ")");
-                createCapabilities();
-                glClearColor(0.3f, 0.4f, 0.5f, 1);
-            }
-            @Override
-            public void paintGL() {
-                int w = getFramebufferWidth();
-                int h = getFramebufferHeight();
-                float aspect = (float) w / h;
-                double now = System.currentTimeMillis() * 0.001;
-                float width = (float) Math.abs(Math.sin(now * 0.3));
-                glClear(GL_COLOR_BUFFER_BIT);
-                glViewport(0, 0, w, h);
-                glBegin(GL_QUADS);
-                glColor3f(0.4f, 0.6f, 0.8f);
-                glVertex2f(-0.75f * width / aspect, 0.0f);
-                glVertex2f(0, -0.75f);
-                glVertex2f(+0.75f * width/ aspect, 0);
-                glVertex2f(0, +0.75f);
-                glEnd();
-                swapBuffers();
-            }
-        };
-		
-		
-		var panel = layoutCanvas(container, glCanvas);
+		// This must be a lightweight component. A heavyweight canvas like AWTGLCanvas doesn't work inside Cytoscape,
+		// see GLOffscreenPanel for the reasons.
+		panel = new GLOffscreenPanel(new TriangleRenderer());
+		layoutPanel(container, panel);
 		
 		
 //		GLProfile profile = GLProfile.getDefault(); // Use the system's default version of OpenGL
@@ -144,19 +104,6 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 //			}
 //		}, 0, 20, TimeUnit.MILLISECONDS);
 		
-		Runnable renderLoop = new Runnable() {
-			@Override
-            public void run() {
-				if (!glCanvas.isValid()) {
-                    GL.setCapabilities(null);
-                    return;
-                }
-				glCanvas.render();
-				SwingUtilities.invokeLater(this);
-			}
-		};
-		SwingUtilities.invokeLater(renderLoop);
-			
 //		
 //		// Also update the panel if the renderer's internal state changes, eg on mouse input
 //		eventBus.register(new Object() {
@@ -170,10 +117,7 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 //		networkView.addNetworkViewListener(networkViewListener);
 	}
 	
-	private static JPanel layoutCanvas(JComponent container, Canvas canvas) {
-		JPanel panel = new JPanel(new BorderLayout());
-		panel.add(canvas, BorderLayout.CENTER);
-		
+	private static void layoutPanel(JComponent container, JPanel panel) {
 		if (container instanceof RootPaneContainer rootPaneContainer) {
 			var pane = rootPaneContainer.getContentPane();
 			pane.setLayout(new BorderLayout());
@@ -182,8 +126,6 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 			container.setLayout(new BorderLayout());
 			container.add(panel, BorderLayout.CENTER);
 		}
-		
-		return panel;
 	}
 	
 	@Override
@@ -208,16 +150,18 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 
 	@Override
 	public Image createImage(int width, int height) {
-//		Image image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB_PRE);		
-//
-//		Dimension panelSize = panel.getSize();
-//		
-//		panel.setSize(width, height);
-//		panel.paint(image.getGraphics());
-//		panel.setSize(panelSize);
-//		
-//		return image;
-		return null;
+		Image image = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB_PRE);
+		runOffscreen(() -> {
+			Dimension panelSize = panel.getSize();
+			Graphics g = image.getGraphics();
+			
+			panel.setSize(width, height);
+			panel.paint(g);
+			panel.setSize(panelSize);
+			
+			g.dispose();
+		});
+		return image;
 	}
 
 	@Override
@@ -227,19 +171,31 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 
 	@Override
 	public void printCanvas(final Graphics printCanvas) {
-//		double scaleX = (double)panel.getWidth()  / (double)panel.getSurfaceWidth();
-//		double scaleY = (double)panel.getHeight() / (double)panel.getSurfaceHeight();
-//		
-//		AWTPrintLifecycle.Context ctx = AWTPrintLifecycle.Context.setupPrint(panel, scaleX, scaleY, 0, -1, -1);
-//		try {
-//			AWTEDTExecutor.singleton.invoke(true, new Runnable() {
-//				public void run() {
-//					panel.print(printCanvas);
-//				}
-//			});
-//		} finally {
-//			ctx.releasePrint();
-//		}
+		runOffscreen(() -> panel.print(printCanvas));
+	}
+	
+	/** 
+	 * Cytoscape may export images from a task thread, but the panel's OpenGL context may only be used on the EDT.
+	 */
+	private void runOffscreen(Runnable painter) {
+		Runnable task = () -> {
+			painter.run();
+			if(!panel.isDisplayable()) {
+				panel.releaseGL(); // not in a window, so nothing else would free these resources
+			}
+		};
+		
+		if(SwingUtilities.isEventDispatchThread()) {
+			task.run();
+			return;
+		}
+		try {
+			SwingUtilities.invokeAndWait(task);
+		} catch(InterruptedException e) {
+			Thread.currentThread().interrupt();
+		} catch(InvocationTargetException e) {
+			throw new RuntimeException(e.getCause());
+		}
 	}
 	
 	@Override
@@ -250,11 +206,13 @@ class Cy3DRenderingEngine implements RenderingEngine<CyNetwork> {
 	@Override
 	public void dispose() {
 		System.out.println("Cy3DRenderingEngine.dispose()");
-		try {
+		if(scheduler != null) { // not started yet, see setUpCanvas()
 			scheduler.shutdownNow();
-			scheduler.awaitTermination(10, TimeUnit.SECONDS);
-		} catch (InterruptedException e) {
-			e.printStackTrace();
+		}
+		if(SwingUtilities.isEventDispatchThread()) {
+			panel.releaseGL();
+		} else {
+			SwingUtilities.invokeLater(panel::releaseGL);
 		}
 	}
 }
